@@ -75,13 +75,62 @@ for y in [73,62]:rear=rear.cut(holex(159.9,y,14,4.5,3.5))
 for y,z in cap_holes:
  front=front.cut(holex(-3.1,y,z,CLEARANCE,6.5))
  rear=rear.cut(holex(159.9,y,z,CLEARANCE,3.5))
+# Raised, single-material markings. Local u runs right when viewed from outside,
+# local v runs up. All strokes are 1 mm wide and stand 0.6 mm proud.
+EMBOSS=0.6
+
+def mark_plane(side,y,z):
+ return cq.Plane(origin=(-2.85 if side=='front' else 163.05,y,z),
+                 xDir=(0,-1 if side=='front' else 1,0),
+                 normal=(-1 if side=='front' else 1,0,0))
+
+def strokes(plane,paths,width=1.0):
+ result=None
+ for path in paths:
+  for a,b in zip(path,path[1:]):
+   # Hull of two circles gives a continuous, rounded, robust stroke.
+   dx,dy=b[0]-a[0],b[1]-a[1]; length=math.hypot(dx,dy)
+   if length<1e-8:continue
+   nx,ny=-dy/length*width/2,dx/length*width/2
+   s=cq.Workplane(plane).polyline([(a[0]+nx,a[1]+ny),(b[0]+nx,b[1]+ny),(b[0]-nx,b[1]-ny),(a[0]-nx,a[1]-ny)]).close().extrude(EMBOSS+.05)
+   for pt in [a,b]:s=s.union(cq.Workplane(plane).center(*pt).circle(width/2).extrude(EMBOSS+.05))
+   result=s if result is None else result.union(s)
+ return result
+
+def triangle(plane,pts):return cq.Workplane(plane).polyline(pts).close().extrude(EMBOSS+.05)
+# AC sine plus arrows: down = input into enclosure, up = load output.
+for y,inward in [(89,True),(39.8,False)]:
+ plane=mark_plane('front',y,50)
+ wave=[(0.2+6*i/24,1.15*math.sin(2*math.pi*i/24)) for i in range(25)]
+ d=-1 if inward else 1
+ front=front.union(strokes(plane,[wave,[(-4,-2*d),(-4,2*d)]]))
+ front=front.union(triangle(plane,[(-6,0),(-2,0),(-4,2.7*d)]))
+# I and V describe the measured quantities at the BNCs; these are signal outputs.
+for y,label in [(15,'I'),(45,'V')]:
+ plane=mark_plane('rear',y,29)
+ rear=rear.union(cq.Workplane(plane).text(label,6,EMBOSS+.05,font='DejaVu Sans',kind='bold',halign='center',valign='center',combine=True))
+# USB trident, drawn as geometry rather than relying on a symbol font.
+plane=mark_plane('rear',86,27)
+rear=rear.union(strokes(plane,[[(0,-4),(0,4)],[(-3,1),(-3,-1),(0,-2)],[(3,2),(3,0),(0,-1)]]))
+rear=rear.union(cq.Workplane(plane).center(0,-4).circle(1.15).extrude(EMBOSS+.05))
+rear=rear.union(cq.Workplane(plane).center(-3,1).circle(1.1).extrude(EMBOSS+.05))
+rear=rear.union(cq.Workplane(plane).center(3,2).rect(1.9,1.9).extrude(EMBOSS+.05))
+rear=rear.union(triangle(plane,[(-1.45,3),(1.45,3),(0,5.1)]))
+# Circular arrow for reset; BOOT stays textual to avoid an ambiguous pictogram.
+plane=mark_plane('rear',73,23)
+arc=[(2.45*math.cos(math.radians(35+285*i/40)),2.45*math.sin(math.radians(35+285*i/40))) for i in range(41)]
+rear=rear.union(strokes(plane,[arc]))
+rear=rear.union(triangle(plane,[(2.7,-2.7),(2.95,.05),(.35,-1)]))
+plane=mark_plane('rear',62,23)
+rear=rear.union(cq.Workplane(plane).text('BOOT',3.5,EMBOSS+.05,font='DejaVu Sans',kind='bold',halign='center',valign='center',combine=True))
+
 # Short groove gauge; print before the 160 mm tray.
 gauge=base.intersect(box(72,-9,-.1,16,138,13))
 parts={'base':base,'lid':lid,'mains_endcap':front,'signal_endcap':rear,'rail_fit_gauge':gauge}
-# Endcaps on the bed, outside face down; lid outside face down.
+# Endcaps outside/markings UP; mains panel requires underside support. Lid outside down.
 print_parts={'base':base,'lid':lid.rotate((0,0,0),(1,0,0),180),
- 'mains_endcap':front.rotate((0,0,0),(0,1,0),-90),
- 'signal_endcap':rear.rotate((0,0,0),(0,1,0),90),'rail_fit_gauge':gauge}
+ 'mains_endcap':front.rotate((0,0,0),(0,1,0),90),
+ 'signal_endcap':rear.rotate((0,0,0),(0,1,0),-90),'rail_fit_gauge':gauge}
 report={}
 for name,p in parts.items():
  s=p.val(); assert s.isValid() and len(s.Solids())==1,(name,'invalid/disconnected')

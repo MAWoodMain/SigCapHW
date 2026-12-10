@@ -27,20 +27,20 @@
     "print_bounds_mm": [
       55.0,
       136.0,
-      6.099999904632568
+      6.699999809265137
     ],
-    "volume_mm3": 16548.486076869653,
+    "volume_mm3": 16568.189722787087,
     "pcb_overlap_mm3": 0.0
   },
   "signal_endcap": {
     "valid_solid": true,
     "watertight_stl": true,
     "print_bounds_mm": [
-      55.0,
-      136.0,
-      3.000000000000001
+      54.9999999,
+      135.9999999,
+      3.599999904632569
     ],
-    "volume_mm3": 20732.813886914817,
+    "volume_mm3": 20775.94292509613,
     "pcb_overlap_mm3": 0.0
   },
   "rail_fit_gauge": {

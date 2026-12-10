@@ -1,4 +1,4 @@
-SIGCAP REV A — H2D PRINTABLE ENCLOSURE, FIT PROTOTYPE v0.1
+SIGCAP REV A — H2D PRINTABLE ENCLOSURE, FIT PROTOTYPE v0.2
 10 December 2026
 
 DESIGN AND SCOPE
@@ -6,7 +6,7 @@ A new four-part enclosure inspired by the Hammond 1455Q1601 layout, designed
 around the actual 160 x 120 x 1.6 mm REV A PCB. It is not a dimensionally
 interchangeable Hammond replacement. Its endcaps do not fit the aluminium
 Hammond extrusion. Overall printed assembly: 166 x 136 x 55 mm, excluding
-screw heads and connector protrusions. The extra width accommodates walls
+screw heads, 0.6 mm raised markings and connector protrusions. The extra width accommodates walls
 and M3 nuts; the PCB top sits 10 mm above the outside floor.
 
 The original Hammond is nominally 160 x 125 x 51.5 mm. Hammond specifies a
@@ -27,8 +27,7 @@ validation.json      Solid, mesh, PCB and part-interference checks.
 component_validation.json  Collision results for available component models.
 print_plate.3mf      Geometry only, all five objects arranged on one plate;
                      does not contain a Bambu printer or filament profile.
-preview.png          CAD preview and labelled end views; labels are illustrative,
-                     not embossed into the print.
+preview.png          CAD preview showing the actual embossed markings.
 
 PRINT ORDER AND SETTINGS
 1. Print the rail_fit_gauge and both endcaps first. Test against the actual
@@ -40,16 +39,30 @@ PRINT ORDER AND SETTINGS
    5 walls, 6 top/bottom layers, 25% gyroid. Use a calibrated PETG profile
    for a mechanical prototype; PLA is suitable for a quick dimensional trial.
    These material suggestions do not establish suitability for mains use.
-4. Base, lid, signal cap and gauge: start without supports. The PCB guide
+4. Base, lid, signal cap and gauge: start without supports. The updated
+   endcap STLs have their marked outside faces UP. The signal cap lies on its
+   inside face; inspect the small bridges over the BNC body recesses. The PCB guide
    lips and upper bosses have 45 degree undersides. Inspect bridges above
    horizontal screw/nut pockets in the slicer before printing.
-5. Mains endcap: outside face on bed as supplied. Paint supports beneath the
-   raised inlet backing ledge only; the recessed flange pocket creates an
-   overhang. Remove support completely before fitting the inlet. Do not let
-   automatic supports fill screw passages unnecessarily. Check slicer preview.
+5. Mains endcap: marked outside face UP as supplied. Its stepped inner
+   inlet seat is lower than the rest of the panel in this orientation. Enable
+   build-plate supports beneath the elevated main panel; inspect the preview
+   for all unsupported underside regions. Remove supports fully before fitting
+   connectors. Keep the embossed face uppermost so the markings print cleanly.
 6. Use a brim if needed for warping. Avoid global XY scaling: it moves the
    connector centres. Adjust individual apertures or printer hole compensation
    after the first fit trial. No printer-specific G-code has been generated.
+
+SINGLE-COLOUR RAISED MARKINGS
+Both endcaps have markings fused into the same solid, 0.6 mm high. Symbol
+strokes are 1.0 mm wide; use a 0.4 mm nozzle and 0.20 mm layers (three raised
+layers). BOOT is bold 3.5 mm text; I/V are bold 6 mm text. All markings read
+upright from outside. No colour changes or extra printed labels are needed.
+Mains: sine wave + down arrow = AC input; sine wave + up arrow = load output.
+Signals: I = measured current; V = measured voltage; USB trident = USB-C;
+circular arrow = reset; BOOT = boot switch. The BNCs remain voltage signal
+outputs representing those measured quantities. No protective-earth symbol
+is applied to the plastic enclosure. Connector cutouts and fixings are unchanged.
 
 HARDWARE — CAP HEADS RECOMMENDED
 6 x M3 x 10 mm cap screws + 6 standard M3 hex nuts for the lid.

@@ -22,12 +22,16 @@ draw(ax,c.importers.importStep(str(O/'lid.step')),colors['lid']);ax.set(xlim=(0,
 for pos,name,title in [(223,'mains_endcap','Mains end — stepped inlet recess'),(224,'signal_endcap','Signal end — BNC, USB, RST, BOOT')]:
  ax=fig.add_subplot(pos);p=c.importers.importStep(str(O/(name+'.step')));v,f=p.val().tessellate(.05,.1);v=np.array([x.toTuple() for x in v]);f=np.array(f)
  from matplotlib.collections import PolyCollection
- ysign=1 if name=='mains_endcap' else -1
+ ysign=-1 if name=='mains_endcap' else 1
  ax.add_collection(PolyCollection(np.stack((ysign*v[f,1],v[f,2]),axis=-1),facecolors=colors[name],edgecolors='none',linewidths=0))
  ax.set_xlim((-10,130) if ysign==1 else (-130,10));ax.set_ylim(-2,59);ax.set_aspect('equal');ax.set_title(title,loc='left',fontsize=14);ax.axis('off')
- for y,z,txt in ([(39.8,44,'LOAD OUT'),(89,51,'AC IN')] if name=='mains_endcap' else [(15,29,'CURRENT'),(45,29,'VOLTAGE'),(86,23,'USB'),(73,5,'RST'),(62,5,'BOOT')]):ax.text(ysign*y,z,txt,ha='center',fontsize=8,color='#253442')
+ # Draw actual raised geometry on top of the silhouette, without overlay labels.
+ mask=np.all(v[f,0] < -2.91,axis=1) if name=='mains_endcap' else np.all(v[f,0] > 163.11,axis=1)
+ from matplotlib.colors import to_rgb
+ relief=np.array(to_rgb(colors[name]))*.65
+ ax.add_collection(PolyCollection(np.stack((ysign*v[f[mask],1],v[f[mask],2]),axis=-1),facecolors=relief,edgecolors='none'))
  ax.text(60 if ysign==1 else -60,-1,'136 mm wide × 55 mm high',ha='center',va='top',fontsize=10)
 fig.suptitle('SigCap REV A · H2D printable enclosure',x=.04,ha='left',fontsize=24,fontweight='bold',color='#253442')
 fig.text(.04,.915,'Fit prototype • assembled 166 × 136 × 55 mm • captive M3 nuts • four printed enclosure parts',fontsize=12,color='#526779')
-fig.text(.04,.02,'CAD preview: fit and electrical safety still require physical validation. Endcaps are specific to this printed case.',fontsize=10,color='#526779')
+fig.text(.04,.02,'Actual 0.6 mm raised markings shown with shading; print in one material. Fit and mains safety still require validation.',fontsize=10,color='#526779')
 fig.subplots_adjust(top=.86,bottom=.08,hspace=.25,wspace=.18);fig.savefig(O/'preview.png',dpi=160)
