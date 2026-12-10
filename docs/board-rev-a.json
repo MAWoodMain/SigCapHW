@@ -1,0 +1,67 @@
+{
+  "board": "SigCap",
+  "revision": "A",
+  "module": "ESP32-S3-MINI-1-N4R2",
+  "idf_target": "esp32s3",
+  "flash_bytes": 4194304,
+  "psram_bytes": 2097152,
+  "crystal_hz": 40000000,
+  "gpio": {
+    "boot": 0,
+    "power_mux_status": 1,
+    "usb_dm": 19,
+    "usb_dp": 20,
+    "uart0_tx": 43,
+    "uart0_rx": 44
+  },
+  "adcs": {
+    "current": {
+      "reference": "U7",
+      "part": "ADS8681WRUMR",
+      "suggested_spi_host": "SPI2_HOST",
+      "sclk": 4,
+      "sdi": 7,
+      "sdo0": 5,
+      "sdo1": 6,
+      "cs_convst": 17,
+      "rvs": 16,
+      "reset_gpio": null,
+      "dual_rx_d_gpio": 5,
+      "dual_rx_q_gpio": 6,
+      "nominal_signal_volts_per_input_unit": 0.04083333333333333,
+      "input_unit": "A"
+    },
+    "voltage": {
+      "reference": "U8",
+      "part": "ADS8681WRUMR",
+      "suggested_spi_host": "SPI3_HOST",
+      "sclk": 12,
+      "sdi": 14,
+      "sdo0": 11,
+      "sdo1": 13,
+      "cs_convst": 10,
+      "rvs": 15,
+      "reset_gpio": null,
+      "dual_rx_d_gpio": 11,
+      "dual_rx_q_gpio": 13,
+      "nominal_signal_volts_per_input_unit": 0.004158004158004158,
+      "input_unit": "V"
+    }
+  },
+  "initial_adc_configuration": {
+    "spi_mode": 0,
+    "initial_sclk_hz": 1000000,
+    "initial_sample_rate_per_channel_hz": 1000,
+    "reference_volts": 4.096,
+    "input_min_volts": -2.56,
+    "input_max_volts": 2.56,
+    "zero_code": 32768,
+    "code_count": 65536,
+    "registers": {
+      "SDI_CTL_REG": {"address": 8, "value": 0},
+      "SDO_CTL_REG": {"address": 12, "value": 0, "dual_sdo_value": 768},
+      "DATAOUT_CTL_REG": {"address": 16, "value": 0},
+      "RANGE_SEL_REG": {"address": 20, "value": 4}
+    }
+  }
+}

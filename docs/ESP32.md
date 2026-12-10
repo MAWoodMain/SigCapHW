@@ -51,7 +51,7 @@ Directions are relative to the ESP. GPIO numbers are **not module pad numbers**.
 
 R35 pulls mux status up to 3.3 V. [TPS2116 status definition](https://www.ti.com/lit/ds/symlink/tps2116.pdf).
 
-ADC reset pins are pulled up to 3.3 V and **are not connected to ESP GPIOs**. An ESP reset does not reset the ADC configuration: initialise explicitly, using the ADC software reset when needed. The isolated-amplifier diagnostic nets and TP1 are also not connected to ESP GPIOs. TP1 can rise to 5 V; do not attach it directly to an ESP input.
+ADC reset pins are pulled up to 3.3 V and **are not connected to ESP GPIOs**. An ESP reset does not reset the ADC configuration: rewrite the required settings explicitly. The ADC has no software-reset command; `RSTn_APP` selects how the hardware reset pin behaves. Power-cycle if the previous serial protocol is unknown. The isolated-amplifier diagnostic nets and TP1 are also not connected to ESP GPIOs. TP1 can rise to 5 V; do not attach it directly to an ESP input.
 
 ## Programming and recovery
 
@@ -96,11 +96,11 @@ At ±2.56 V, conversion codes run from negative full scale through `0x8000` at z
 
 ```text
 signal_V = (int32(code) - 32768) * 5.12 / 65536
-current_A ≈ signal_V / 0.041
+current_A ≈ signal_V / 0.0408333333
 line_V    ≈ signal_V / (2.0 / 481.0)
 ```
 
-Calibrate each channel's offset, gain and polarity. The two ADC references are independent.
+The current constant includes typical amplifier input loading; see [theoretical performance](THEORETICAL-PERFORMANCE.md). Calibrate each channel's offset, gain and polarity. The two ADC references are independent.
 
 Begin with slow captures and check SCLK, CS, RVS and both SDO lanes on a logic analyser. A continuous SPI DMA transaction does not create the required per-sample CS transitions. Raising SCLK alone therefore does not establish a 1 MSPS capture rate; validate conversion/acquisition intervals, jitter, dropped samples and channel skew.
 

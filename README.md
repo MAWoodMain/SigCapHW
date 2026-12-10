@@ -4,9 +4,11 @@
 
 *KiCad top-view rendering with black solder mask. Some component bodies are omitted where 3D models are unavailable.*
 
-SigCap measures AC line voltage and load current, with isolated analogue front ends, two oscilloscope outputs and an ESP32-S3 for digital capture. REV A hardware is on order; the figures below are nominal design values, pending bench validation.
+SigCap measures AC line voltage and load current, with isolated analogue front ends, two oscilloscope outputs and an ESP32-S3 for digital capture. REV A hardware has arrived and USB communication with the ESP32-S3 has been confirmed.
 
 For ESP32 settings, GPIO assignments and initial ADC configuration, see [ESP32 configuration and pin mappings](docs/ESP32.md).
+
+**Starting firmware development:** read the [firmware handoff](docs/FIRMWARE-HANDOFF.md). It records the verified hardware status, startup protocol, capture requirements and implementation stages. [AGENTS.md](AGENTS.md) provides the coding-agent entry point; [board-rev-a.json](docs/board-rev-a.json) contains GPIO assignments and nominal conversion constants. Calculated figures are in [theoretical performance](docs/THEORETICAL-PERFORMANCE.md).
 
 ## Capabilities
 
