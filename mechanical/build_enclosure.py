@@ -53,21 +53,27 @@ lid=box(-.1,WMIN,51.8,160.2,136,T)
 for x,y in lid_holes:lid=lid.cut(holez(x,y,51.7,CLEARANCE,3.5))
 # End panels screw axially to the tray, no sliding-in over connector flanges.
 front=box(-2.9,WMIN,0,2.8,136,55)
-# Inlet is front-flange; raised backing pad starts behind its flange at x=0.2.
-front=front.union(box(-2.9,65,8,6.1,49,41))
+# Flat faceplate: flange clearance is one rectangular through opening, no slot.
 front=front.cut(box(-3.1,66.6,9.65,3.3,44.8,36.7))
-# Inlet body envelope measured at x=0.2 from the repository STEP; 0.4 mm per side.
-front=front.cut(box(.19,74.85,12.85,3.3,28.3,32.2))
-for y in [71,107]:front=front.cut(holex(-3.1,y,28.93,3.4,6.6))
-# Rear-flange PX0675/PC; nominal 34.7 x 26.4 aperture plus 0.4 total.
 front=front.cut(box(-3.1,39.8-35.1/2,25.57-26.8/2,3.4,35.1,26.8))
 for y in [19.8,59.8]:front=front.cut(holex(-3.1,y,25.57,3.4,3.5))
-front=front.cut(box(-.09,0,8.1,3.5,120,2.25))
+# Separate inlet backing frame. Its inside is a single plane at X=3.2;
+# its outer perimeter seats on the faceplate at X=-0.1. The 0.3 mm
+# flange relief is open on the upper face during printing, with no roof.
+inlet_frame=box(-.1,65,10.35,3.3,48,41.35)
+inlet_frame=inlet_frame.cut(box(-.2,66.6,9.65,.4,44.8,36.7))
+inlet_frame=inlet_frame.cut(box(-.2,74.85,12.85,3.6,28.3,32.2))
+for y in [71,107]:
+ inlet_frame=inlet_frame.cut(holex(-.3,y,28.93,3.4,3.7))
+ # Two flush M3 countersunk screws retain the frame above the inlet flange.
+ inlet_frame=inlet_frame.cut(holex(-.3,y,48.5,3.4,3.7))
+ front=front.cut(holex(-3.1,y,48.5,3.4,3.5))
+ front=front.cut(cq.Workplane('YZ',origin=(-2.9,y,48.5)).circle(3.2).workplane(offset=1.5).circle(1.7).loft())
 rear=box(160.1,WMIN,0,3,136,55)
-# BNC axes: 7.1 above PCB top, 12.7 mm barrels plus 0.6 clearance.
+# Full-depth rounded body clearances remove recessed/bridged first layers.
 for y in [15,45]:
- rear=rear.cut(holex(159.9,y,17.1,13.3,3.5))
- rear=rear.cut(box(159.9,y-7.7,9.6,2.4,15.4,13.9))
+ opening=box(159.9,y-7.7,9.6,3.5,15.4,13.9).edges('|X').fillet(1.0)
+ rear=rear.cut(opening)
 # USB opening permits plug overmould; centre and height from USB4105 STEP.
 rear=rear.cut(box(159.9,79,8.3,3.5,14,8))
 # Fitted SKHHLQA010 actuator axis is 4 mm above the PCB; generic model is absent.
@@ -126,11 +132,11 @@ rear=rear.union(cq.Workplane(plane).text('BOOT',3.5,EMBOSS+.05,font='DejaVu Sans
 
 # Short groove gauge; print before the 160 mm tray.
 gauge=base.intersect(box(72,-9,-.1,16,138,13))
-parts={'base':base,'lid':lid,'mains_endcap':front,'signal_endcap':rear,'rail_fit_gauge':gauge}
-# Endcaps outside/markings UP; mains panel requires underside support. Lid outside down.
+parts={'base':base,'lid':lid,'mains_endcap':front,'signal_endcap':rear,'inlet_mounting_frame':inlet_frame,'rail_fit_gauge':gauge}
+# All three end pieces have a broad flat inside face on the bed; markings UP.
 print_parts={'base':base,'lid':lid.rotate((0,0,0),(1,0,0),180),
  'mains_endcap':front.rotate((0,0,0),(0,1,0),90),
- 'signal_endcap':rear.rotate((0,0,0),(0,1,0),-90),'rail_fit_gauge':gauge}
+ 'signal_endcap':rear.rotate((0,0,0),(0,1,0),-90),'inlet_mounting_frame':inlet_frame.rotate((0,0,0),(0,1,0),90),'rail_fit_gauge':gauge}
 report={}
 for name,p in parts.items():
  s=p.val(); assert s.isValid() and len(s.Solids())==1,(name,'invalid/disconnected')
@@ -145,12 +151,21 @@ for name,p in parts.items():
  if name!='rail_fit_gauge':assembly.add(p,name=name)
 assembly.export(str(OUT/'enclosure_assembly.step'))
 # Check all enclosure pairs for actual solid overlap (shared boundaries are OK).
-keys=list(parts)[:4]; overlaps={}
+keys=[k for k in parts if k!='rail_fit_gauge']; overlaps={}
 for i,a in enumerate(keys):
  for b in keys[i+1:]:
   v=parts[a].intersect(parts[b]).val().Volume(); overlaps[a+' / '+b]=v
   assert v<.01,(a,b,v)
 report['assembly_overlap_mm3']=overlaps
+# Flat-bed coverage: sections immediately above the bed must match the face
+# outline through the first 0.8 mm. This catches floating first-layer geometry.
+flat_report={}
+for name in ['mains_endcap','signal_endcap','inlet_mounting_frame']:
+ q=print_parts[name];bb=q.val().BoundingBox();q=q.translate((0,0,-bb.zmin))
+ slices=[q.intersect(box(-200,-200,h,500,500,.02)).val().Volume()/.02 for h in [.02,.18,.38,.78]]
+ assert min(slices)>.98*max(slices),(name,'non-planar first layers',slices)
+ flat_report[name]={'bed_section_areas_mm2':slices}
+report['flat_bed_checks']=flat_report
 # A PCB envelope verifies the slot floor and end-panel clearances.
 pcb=box(0,0,8.4,160,120,1.6)
 for name in keys:

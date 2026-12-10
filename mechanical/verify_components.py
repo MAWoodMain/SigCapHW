@@ -2,7 +2,7 @@ import cadquery as c,json, pathlib,sys
 REPO=pathlib.Path(sys.argv[1] if len(sys.argv)>1 else '.').resolve()
 OUT=pathlib.Path(sys.argv[2] if len(sys.argv)>2 else 'mechanical/generated').resolve()
 MANIFEST=pathlib.Path(__file__).with_name('pcb-models.json')
-parts={x:c.importers.importStep(str(OUT/(x+'.step'))) for x in ['base','lid','mains_endcap','signal_endcap']}
+parts={x:c.importers.importStep(str(OUT/(x+'.step'))) for x in ['base','lid','mains_endcap','signal_endcap','inlet_mounting_frame']}
 results=[];missing=[];vis=c.Assembly()
 for d in json.load(open(MANIFEST)):
  f=d['file'].replace('${KICAD10_3DMODEL_DIR}','/usr/share/kicad/3dmodels')

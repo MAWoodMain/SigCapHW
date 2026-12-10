@@ -1,0 +1,58 @@
+{
+  "error_string": "Success.",
+  "export_time": 99,
+  "layer_height": 0.20000000298023224,
+  "plate_index": 0,
+  "prepare_time": 6,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 396.9747009277344,
+        "Bridge": 422.3526611328125,
+        "Custom": 307.79254150390625,
+        "Flush": 30.0,
+        "Gap infill": 42.26054382324219,
+        "Inner wall": 819.5288696289062,
+        "Internal solid infill": 1787.4464111328125,
+        "Outer wall": 269.7300720214844,
+        "Sparse infill": 84.88200378417969,
+        "Top surface": 255.8514404296875,
+        "Travel": 323.22686767578125,
+        "Undefined": 313.4408874511719
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFG99",
+          "id": 1,
+          "main_used_g": 41.30161666870117,
+          "total_used_g": 41.30161666870117
+        }
+      ],
+      "generate_support_material_time": 13,
+      "id": 1,
+      "infill_time": 107,
+      "layer_filament_change": 0,
+      "main_predication": 4371.2041015625,
+      "make_perimeters_time": 55,
+      "obj_cached_cnt": 0,
+      "sliced_time": 355,
+      "sliced_time_with_cache": 161,
+      "total_predication": 4729.18017578125,
+      "triangle_count": 23356,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 15.0,
+  "wall_loops": 5,
+  "validation_context": {
+    "app": "Bambu Studio 02.06.00.51",
+    "machine": "H2D 0.4",
+    "material_for_geometry_check": "Generic PETG",
+    "bed": "Textured PEI",
+    "support_enabled": false,
+    "scope": "Two endcaps plus inlet mounting frame",
+    "note": "G-code generated only for verification, not delivered as printer-ready output; CLI thumbnail rendering unavailable without display."
+  }
+}
