@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+"""SigCap REV A fit prototype. CadQuery 2.8; dimensions mm. See PRINT_GUIDE.txt."""
+import cadquery as cq
+import math, json, sys
+from pathlib import Path
+OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'generated'); OUT.mkdir(parents=True,exist_ok=True)
+# Right handed assembly coordinates: PCB x=KiCad X-60, y=150-KiCad Y.
+# PCB top Z=10, underside=8.4. Board is 160 x 120 x 1.6.
+WMIN,WMAX=-8,128
+H=55; T=3.2; PCB_TOP=10.0
+NUT_AF=5.8; NUT_DEPTH=2.7; CLEARANCE=3.4
+
+def box(x,y,z,dx,dy,dz):return cq.Workplane('XY').box(dx,dy,dz,centered=False).translate((x,y,z))
+def holex(x,y,z,d,length):return cq.Workplane('YZ',origin=(x,y,z)).circle(d/2).extrude(length)
+def holez(x,y,z,d,length):return cq.Workplane('XY',origin=(x,y,z)).circle(d/2).extrude(length)
+def hexx(x,y,z,length):return cq.Workplane('YZ',origin=(x,y,z)).polygon(6,NUT_AF/math.cos(math.pi/6)).extrude(length)
+def hexz(x,y,z,length):return cq.Workplane('XY',origin=(x,y,z)).polygon(6,NUT_AF/math.cos(math.pi/6)).extrude(length)
+
+# Open U tray; the PCB is lowered in, then translated into its edge grooves.
+base=box(-.1,WMIN,0,160.2,WMAX-WMIN,T)
+for y in [WMIN,120.4]:base=base.union(box(-.1,y,0,160.2,7.6,51.8))
+for y in [-.4,119]:
+ base=base.union(box(3.5,y,3.2,153,1.4,5.2))
+ wall,tip=(-.4,1) if y<0 else (120.4,119)
+ base=base.union(cq.Workplane('YZ',origin=(3.5,0,0)).polyline([(wall,10.35),(tip,11.75),(tip,11.8),(wall,11.8)]).close().extrude(153))
+# Endcap bosses are kept below the PCB and above component bodies.
+cap_holes=[(4.5,4),(115.5,4),(4.5,47.5),(118,47.5)]
+for x,reverse in [(0,False),(148,True)]:
+ for y,z in cap_holes:
+  z0=0 if z==4 else 43.5
+  boss=box(x,y-4,z0,12,8,8 if z==4 else 8.3)
+  # Tie upper boss to sidewall with a rib above the PCB.
+  if z>40:
+   by=-.4 if y<60 else y
+   boss=boss.union(box(x,by,43.5,12,4.9,8.3))
+  # 45 degree gussets make the upper end bosses printable from the floor.
+  if z>40:
+   wall,tip=(-.4,y+4) if y<60 else (120.4,y-4)
+   ramp=cq.Workplane('YZ',origin=(x,0,0)).polyline([(wall,43.5-abs(tip-wall)),(wall,43.5),(tip,43.5)]).close().extrude(12)
+   boss=boss.union(ramp)
+  base=base.union(boss)
+  base=base.cut(holex(x-.2,y,z,CLEARANCE,12.4))
+  # Hex sockets open toward the inside; nut seats against 7 mm of boss.
+  base=base.cut(hexx(x-.1 if reverse else x+7,y,z,5.1))
+# Lid retained by six M3 nuts loaded from the outside of each wall.
+lid_holes=[(x,y) for x in [20,80,140] for y in [-4.2,124.2]]
+for x,y in lid_holes:
+ base=base.cut(holez(x,y,44.5,CLEARANCE,8))
+ base=base.cut(hexz(x,y,46.5,NUT_DEPTH))
+ sy=-8.1 if y<0 else y
+ base=base.cut(box(x-3.35,sy,46.5,6.7,4.3,NUT_DEPTH))
+lid=box(-.1,WMIN,51.8,160.2,136,T)
+for x,y in lid_holes:lid=lid.cut(holez(x,y,51.7,CLEARANCE,3.5))
+# End panels screw axially to the tray, no sliding-in over connector flanges.
+front=box(-2.9,WMIN,0,2.8,136,55)
+# Inlet is front-flange; raised backing pad starts behind its flange at x=0.2.
+front=front.union(box(-2.9,65,8,6.1,49,41))
+front=front.cut(box(-3.1,66.6,9.65,3.3,44.8,36.7))
+# Inlet body envelope measured at x=0.2 from the repository STEP; 0.4 mm per side.
+front=front.cut(box(.19,74.85,12.85,3.3,28.3,32.2))
+for y in [71,107]:front=front.cut(holex(-3.1,y,28.93,3.4,6.6))
+# Rear-flange PX0675/PC; nominal 34.7 x 26.4 aperture plus 0.4 total.
+front=front.cut(box(-3.1,39.8-35.1/2,25.57-26.8/2,3.4,35.1,26.8))
+for y in [19.8,59.8]:front=front.cut(holex(-3.1,y,25.57,3.4,3.5))
+front=front.cut(box(-.09,0,8.1,3.5,120,2.25))
+rear=box(160.1,WMIN,0,3,136,55)
+# BNC axes: 7.1 above PCB top, 12.7 mm barrels plus 0.6 clearance.
+for y in [15,45]:
+ rear=rear.cut(holex(159.9,y,17.1,13.3,3.5))
+ rear=rear.cut(box(159.9,y-7.7,9.6,2.4,15.4,13.9))
+# USB opening permits plug overmould; centre and height from USB4105 STEP.
+rear=rear.cut(box(159.9,79,8.3,3.5,14,8))
+# Fitted SKHHLQA010 actuator axis is 4 mm above the PCB; generic model is absent.
+for y in [73,62]:rear=rear.cut(holex(159.9,y,14,4.5,3.5))
+for y,z in cap_holes:
+ front=front.cut(holex(-3.1,y,z,CLEARANCE,6.5))
+ rear=rear.cut(holex(159.9,y,z,CLEARANCE,3.5))
+# Short groove gauge; print before the 160 mm tray.
+gauge=base.intersect(box(72,-9,-.1,16,138,13))
+parts={'base':base,'lid':lid,'mains_endcap':front,'signal_endcap':rear,'rail_fit_gauge':gauge}
+# Endcaps on the bed, outside face down; lid outside face down.
+print_parts={'base':base,'lid':lid.rotate((0,0,0),(1,0,0),180),
+ 'mains_endcap':front.rotate((0,0,0),(0,1,0),-90),
+ 'signal_endcap':rear.rotate((0,0,0),(0,1,0),90),'rail_fit_gauge':gauge}
+report={}
+for name,p in parts.items():
+ s=p.val(); assert s.isValid() and len(s.Solids())==1,(name,'invalid/disconnected')
+ cq.exporters.export(p,str(OUT/(name+'.step')))
+ q=print_parts[name]; b=q.val().BoundingBox();q=q.translate((-b.xmin,-b.ymin,-b.zmin))
+ cq.exporters.export(q,str(OUT/(name+'.stl')),tolerance=.04,angularTolerance=.10)
+ import trimesh
+ m=trimesh.load(OUT/(name+'.stl')); assert m.is_watertight and m.volume>0,name
+ report[name]={'valid_solid':True,'watertight_stl':True,'print_bounds_mm':list(map(float,m.extents)),'volume_mm3':s.Volume()}
+assembly=cq.Assembly()
+for name,p in parts.items():
+ if name!='rail_fit_gauge':assembly.add(p,name=name)
+assembly.export(str(OUT/'enclosure_assembly.step'))
+# Check all enclosure pairs for actual solid overlap (shared boundaries are OK).
+keys=list(parts)[:4]; overlaps={}
+for i,a in enumerate(keys):
+ for b in keys[i+1:]:
+  v=parts[a].intersect(parts[b]).val().Volume(); overlaps[a+' / '+b]=v
+  assert v<.01,(a,b,v)
+report['assembly_overlap_mm3']=overlaps
+# A PCB envelope verifies the slot floor and end-panel clearances.
+pcb=box(0,0,8.4,160,120,1.6)
+for name in keys:
+ v=pcb.intersect(parts[name]).val().Volume();report[name]['pcb_overlap_mm3']=v
+ assert v<.01,(name,'PCB overlap',v)
+(OUT/'validation.json').write_text(json.dumps(report,indent=2)+'\n')
+print(json.dumps(report,indent=2))

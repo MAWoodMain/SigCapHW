@@ -1,0 +1,150 @@
+SIGCAP REV A — H2D PRINTABLE ENCLOSURE, FIT PROTOTYPE v0.1
+10 December 2026
+
+DESIGN AND SCOPE
+A new four-part enclosure inspired by the Hammond 1455Q1601 layout, designed
+around the actual 160 x 120 x 1.6 mm REV A PCB. It is not a dimensionally
+interchangeable Hammond replacement. Its endcaps do not fit the aluminium
+Hammond extrusion. Overall printed assembly: 166 x 136 x 55 mm, excluding
+screw heads and connector protrusions. The extra width accommodates walls
+and M3 nuts; the PCB top sits 10 mm above the outside floor.
+
+The original Hammond is nominally 160 x 125 x 51.5 mm. Hammond specifies a
+maximum PCB of 159 x 119.5 mm on its part page; the repository board is
+160 x 120 mm. This design deliberately adds room for the full board rather
+than copying the extrusion literally.
+
+FILES
+base.stl             Open tray, edge guides, nut pockets, gusseted bosses.
+lid.stl              Flat lid with six clearance holes.
+mains_endcap.stl      PF0030/PC inlet + PX0675/PC outlet; stepped inlet seat.
+signal_endcap.stl     Current/voltage BNC, USB-C, RST and BOOT holes.
+rail_fit_gauge.stl    Short cross-section to check PCB width and guide fit.
+*.step               Editable solids, in assembly coordinates (mm).
+enclosure_assembly.step  All four parts positioned for assembly.
+build_enclosure.py   Parametric CadQuery source; dimensions are in mm.
+validation.json      Solid, mesh, PCB and part-interference checks.
+component_validation.json  Collision results for available component models.
+print_plate.3mf      Geometry only, all five objects arranged on one plate;
+                     does not contain a Bambu printer or filament profile.
+preview.png          CAD preview and labelled end views; labels are illustrative,
+                     not embossed into the print.
+
+PRINT ORDER AND SETTINGS
+1. Print the rail_fit_gauge and both endcaps first. Test against the actual
+   unpowered PCB and fitted connectors. Check nut fit and the USB cable you
+   intend to use. These are fit trials, not confirmation for mains service.
+2. Import STLs in millimetres at 100%; they already have the intended print
+   orientation and Z=0. Each part fits independently on the H2D.
+3. Suggested fit-prototype starting point: 0.4 mm nozzle, 0.20 mm layers,
+   5 walls, 6 top/bottom layers, 25% gyroid. Use a calibrated PETG profile
+   for a mechanical prototype; PLA is suitable for a quick dimensional trial.
+   These material suggestions do not establish suitability for mains use.
+4. Base, lid, signal cap and gauge: start without supports. The PCB guide
+   lips and upper bosses have 45 degree undersides. Inspect bridges above
+   horizontal screw/nut pockets in the slicer before printing.
+5. Mains endcap: outside face on bed as supplied. Paint supports beneath the
+   raised inlet backing ledge only; the recessed flange pocket creates an
+   overhang. Remove support completely before fitting the inlet. Do not let
+   automatic supports fill screw passages unnecessarily. Check slicer preview.
+6. Use a brim if needed for warping. Avoid global XY scaling: it moves the
+   connector centres. Adjust individual apertures or printer hole compensation
+   after the first fit trial. No printer-specific G-code has been generated.
+
+HARDWARE — CAP HEADS RECOMMENDED
+6 x M3 x 10 mm cap screws + 6 standard M3 hex nuts for the lid.
+8 x M3 x 14 mm cap screws + 8 standard M3 hex nuts for endcaps.
+4 x M3 x 10 mm cap screws + 4 nuts for the two mains connector flanges.
+Optional small flat washers; account for their thickness in screw length.
+The standard nut assumption is approximately 5.5 mm across flats, 2.4 mm
+thick; pockets are 5.8 mm across flats. Check actual nuts before printing.
+
+Endcap screw nuts occupy 5 mm deep sockets, with seats 7 mm from each end.
+M3 x 14 gives about 1.5–2 mm nominal tip projection past a seated nut; inspect
+that tips remain in the boss void and cannot touch the PCB or components.
+If only M3 x 12 is available, check full thread engagement physically; do not
+assume it. Prefer selecting a suitable length to cutting screws in situ.
+
+No heat-set inserts are required. Do not substitute them into hex sockets.
+If countersunk screws are preferred, modify for the exact head geometry;
+these files contain straight clearance holes, not countersinks. M4/M5 are
+unnecessary and do not fit the supplied holes. Tighten gently: nuts provide
+threads, but excessive preload can still crack or creep printed plastic.
+
+ASSEMBLY — ALL POWER DISCONNECTED
+1. Remove supports, burrs and elephant foot, especially at PCB rails and
+   cutout edges. Check printed nuts pockets with a spare nut and screw.
+2. Load eight endcap nuts into hex sockets from the open interior ends of
+   the bosses. Temporarily engage screws to seat nuts against the socket
+   shoulders, then remove screws. A small removable retainer may help during
+   handling. Load six lid nuts through the outside wall slots; align threads.
+3. With endcaps off, slide the PCB into the edge grooves from the signal end
+   (BNC/USB end), mains connectors leading. Stop when the board is flush with
+   the 0–160 mm body reference. Do not force the PCB or press on components.
+   The grooves engage 1 mm of each long PCB edge. Verify there is no contact
+   with pads, solder, leads or traces along those edges.
+4. Fit the mains endcap. The inlet flange sits in the large recessed pocket
+   against its raised backing pad. The outlet flange is behind the flat
+   panel. Their flange fixing holes are 36 mm and 40 mm apart respectively.
+   Fit connector screws and nuts so insertion/removal loads are carried by
+   the panel, not just solder joints. Do not pull a misaligned connector into
+   position by tightening screws. Check inlet fuse-drawer access.
+5. Fit signal endcap around the BNC barrels, USB and switch stems. Rectangular
+   internal BNC pockets clear the connector bodies, leaving a thinner outer
+   lip around the barrel. Verify that the actual soldered connector heights
+   match. Check BNC cable/bayonet operation and USB plug insertion depth.
+6. Secure each cap with four M3 screws, then the lid with six M3 x 10 screws.
+   RST/BOOT stems pass through 4.5 mm holes; no separate plungers are needed.
+   UART is accessed by removing the lid with all power disconnected.
+
+COORDINATES AND CUTOUT BASIS
+KiCad board outline is (60,30) to (220,150); assembly coordinate mapping is
+X=KiCad X-60, Y=150-KiCad Y, Z=10 at the top copper side.
+Mains inlet centre Y=89, Z=28.93; body opening 28.3 x 32.2; screw Y=71/107.
+Outlet centre Y=39.8, Z=25.57; aperture 35.1 x 26.8; screw Y=19.8/59.8.
+BNC centres Y=15 (current), 45 (voltage), Z=17.1; diameter 13.3.
+USB opening Y=79..93, Z=8.3..16.3; clearance includes room for a plug body.
+RST/BOOT centres Y=73/62, Z=14; diameter 4.5.
+Inlet backing face X=0.2; outlet backing face X=-0.1. Endcap has a recess
+because the inlet is front-flange mounted and the outlet rear-flange mounted.
+
+VALIDATION AND LIMITS
+All five printable objects are single valid CAD solids and watertight STL
+meshes with positive volume. The four enclosure parts do not overlap one
+another and do not intersect the PCB envelope. Ninety available repository/
+KiCad component models were checked for intersection with the enclosure;
+see component_validation.json for missing model names and exact results.
+No physical print, screw-torque test, drop test, cable-force test, thermal
+measurement, dielectric test or electrical safety assessment has been done.
+The fitted SKHHLQA010 switch drawing defines the 4 mm actuator axis height;
+the generic short-stem KiCad switch model is unavailable. Switch seating,
+connector height tolerances and plug access need actual fit verification.
+
+This board contains hazardous mains circuitry. This is a mechanical fit
+prototype, not an approved mains enclosure. Do not energise it from mains
+based on CAD fit alone. A final assembly needs qualified assessment of
+material/flammability, heat, accessibility, mechanical retention, creepage/
+clearance and insulation. A filament rating alone does not certify a print.
+Do not add ventilation or expose service headers across the mains region
+without reassessing access and protection. There is no claimed IP rating.
+
+The PCB README expects H1 to bond a conductive enclosure to protective earth.
+Plastic changes that construction and does not provide a chassis earth bond
+or aluminium shielding. Preserve the PCB protective-earth path; have its
+final earthing/insulation construction assessed. Do not improvise foil lining
+or assume the plastic makes the complete instrument double-insulated.
+
+REGENERATE
+python -m venv .venv
+.venv/bin/pip install cadquery==2.8.0 trimesh==5.2.4
+.venv/bin/python build_enclosure.py generated
+Source target: SigCapHW commit 1337c94984e3619129cec8d2591961a82f5dc7b9.
+
+REFERENCES
+https://github.com/MAWoodMain/SigCapHW
+https://www.hammfg.com/part/1455Q1601
+https://www.hammfg.com/files/parts/pdf/1455Q1601.pdf
+Repository SigCap.kicad_pcb; SigCap.pretty/PF0030_PC.stp and PX0675_PC.stp.
+https://www.farnell.com/datasheets/1469837.pdf (Bulgin mounting drawings)
+https://tech.alpsalpine.com/e/products/detail/SKHHLQA010/
+https://www.kondik.cz/user/related_files/datasheet_skhhlqa010.pdf (drawing)
