@@ -822,5 +822,6 @@
         "signal_endcap": 0.0
       }
     }
-  ]
+  ],
+  "A2_update_note": "The revised mains solid is a subset of the checked trial-A solid (no material added); inherited no-intersection results remain valid. Inlet/outlet models were additionally rechecked directly. See ledge_removal_checks.json."
 }

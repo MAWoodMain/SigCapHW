@@ -1,50 +1,50 @@
 {
   "error_string": "Success.",
-  "export_time": 98,
+  "export_time": 99,
   "layer_height": 0.20000000298023224,
   "plate_index": 0,
-  "prepare_time": 6,
+  "prepare_time": 7,
   "return_code": 0,
   "sliced_plates": [
     {
       "feature_type_times": {
         "Bottom surface": 373.9199523925781,
-        "Bridge": 476.71685791015625,
+        "Bridge": 476.541259765625,
         "Custom": 307.8387756347656,
         "Flush": 30.0,
-        "Gap infill": 26.19367027282715,
-        "Inner wall": 685.94189453125,
-        "Internal solid infill": 1781.935546875,
-        "Outer wall": 219.6199188232422,
-        "Overhang wall": 104.36087036132812,
-        "Sparse infill": 289.11968994140625,
+        "Gap infill": 26.255878448486328,
+        "Inner wall": 684.1973266601562,
+        "Internal solid infill": 1781.662841796875,
+        "Outer wall": 219.74720764160156,
+        "Overhang wall": 104.06056213378906,
+        "Sparse infill": 289.1197509765625,
         "Support": 92.60639190673828,
         "Support interface": 59.45964431762695,
         "Support transition": 31.986736297607422,
-        "Top surface": 238.41357421875,
-        "Travel": 242.43267822265625,
-        "Undefined": 232.65672302246094
+        "Top surface": 238.3436279296875,
+        "Travel": 241.90481567382812,
+        "Undefined": 232.1288604736328
       },
       "filament_change_times": 0,
       "filaments": [
         {
           "filament_id": "GFG99",
           "id": 1,
-          "main_used_g": 42.0850944519043,
-          "total_used_g": 42.0850944519043
+          "main_used_g": 42.077911376953125,
+          "total_used_g": 42.077911376953125
         }
       ],
-      "generate_support_material_time": 46,
+      "generate_support_material_time": 45,
       "id": 1,
-      "infill_time": 185,
+      "infill_time": 176,
       "layer_filament_change": 0,
-      "main_predication": 4591.68212890625,
-      "make_perimeters_time": 49,
+      "main_predication": 4588.7880859375,
+      "make_perimeters_time": 48,
       "obj_cached_cnt": 0,
-      "sliced_time": 479,
-      "sliced_time_with_cache": 180,
-      "total_predication": 4949.71435546875,
-      "triangle_count": 20816,
+      "sliced_time": 469,
+      "sliced_time_with_cache": 182,
+      "total_predication": 4946.8203125,
+      "triangle_count": 20784,
       "warning_message": ""
     }
   ],

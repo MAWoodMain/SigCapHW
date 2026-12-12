@@ -1,0 +1,16 @@
+{
+  "change": "Remove the central inlet opening ledge; straighten bottom edge.",
+  "material_removed_mm3": 5.832954405587046,
+  "material_added_mm3": 0.0,
+  "removed_bounds_xyz_mm": [
+    -3.3,
+    -1.95,
+    84.74032,
+    93.10149000000308,
+    13.119999999999855,
+    13.710980000002127
+  ],
+  "bottom_edge_probe_clear": true,
+  "inlet_and_outlet_models_clear": true,
+  "signal_stl_identical": true
+}

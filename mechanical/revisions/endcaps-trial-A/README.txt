@@ -1,5 +1,10 @@
-SIGCAP — WORKING ENDCAP REVISIONS, TRIAL A
+SIGCAP — WORKING ENDCAP REVISIONS, TRIAL A2
 12 December 2026
+
+A2 change: removed the small central ledge at the bottom of the inlet
+opening. Its bottom edge is now straight. Only that material was removed;
+the signal cap STL is byte-for-byte identical to trial A. Connector
+clearances were rechecked and both caps re-sliced with supports enabled.
 
 These are the two endcap revisions for review before the next complete
 case version. The published v0.3 kit is unchanged. The PCB width has been
