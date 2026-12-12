@@ -1,0 +1,61 @@
+{
+  "error_string": "Success.",
+  "export_time": 98,
+  "layer_height": 0.20000000298023224,
+  "plate_index": 0,
+  "prepare_time": 6,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 373.9199523925781,
+        "Bridge": 476.71685791015625,
+        "Custom": 307.8387756347656,
+        "Flush": 30.0,
+        "Gap infill": 26.19367027282715,
+        "Inner wall": 685.94189453125,
+        "Internal solid infill": 1781.935546875,
+        "Outer wall": 219.6199188232422,
+        "Overhang wall": 104.36087036132812,
+        "Sparse infill": 289.11968994140625,
+        "Support": 92.60639190673828,
+        "Support interface": 59.45964431762695,
+        "Support transition": 31.986736297607422,
+        "Top surface": 238.41357421875,
+        "Travel": 242.43267822265625,
+        "Undefined": 232.65672302246094
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFG99",
+          "id": 1,
+          "main_used_g": 42.0850944519043,
+          "total_used_g": 42.0850944519043
+        }
+      ],
+      "generate_support_material_time": 46,
+      "id": 1,
+      "infill_time": 185,
+      "layer_filament_change": 0,
+      "main_predication": 4591.68212890625,
+      "make_perimeters_time": 49,
+      "obj_cached_cnt": 0,
+      "sliced_time": 479,
+      "sliced_time_with_cache": 180,
+      "total_predication": 4949.71435546875,
+      "triangle_count": 20816,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 25.0,
+  "wall_loops": 5,
+  "validation_context": {
+    "printer": "Bambu Lab H2D 0.4 mm",
+    "process": "0.20 mm, 5 walls, 6 top/bottom layers, 25% gyroid",
+    "material_for_geometry_check": "Generic PETG",
+    "supports": "normal(auto), build plate only, 45 degrees, bridges supported, 0.2 mm top gap, 3 interface layers",
+    "scope": "Both working endcaps only",
+    "note": "CLI thumbnail unavailable without a display; preview paths rendered from generated G-code. No printer-ready G-code supplied."
+  }
+}

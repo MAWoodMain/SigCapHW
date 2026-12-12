@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""SigCap REV A fit prototype. CadQuery 2.8; dimensions mm. See PRINT_GUIDE.txt."""
+"""Working endcap revisions. CadQuery 2.8, mm. See revisions/endcaps-trial-A/README.txt."""
 import cadquery as cq
 import math, json, sys
 from pathlib import Path
@@ -51,42 +51,41 @@ for x,y in lid_holes:
  base=base.cut(box(x-3.35,sy,46.5,6.7,4.3,NUT_DEPTH))
 lid=box(-.1,WMIN,51.8,160.2,136,T)
 for x,y in lid_holes:lid=lid.cut(holez(x,y,51.7,CLEARANCE,3.5))
-# End panels screw axially to the tray, no sliding-in over connector flanges.
-front=box(-2.9,WMIN,0,2.8,136,55)
-# Flat faceplate: flange clearance is one rectangular through opening, no slot.
-front=front.cut(box(-3.1,66.6,9.65,3.3,44.8,36.7))
-front=front.cut(box(-3.1,39.8-35.1/2,25.57-26.8/2,3.4,35.1,26.8))
-for y in [19.8,59.8]:front=front.cut(holex(-3.1,y,25.57,3.4,3.5))
-# Separate inlet backing frame. Its inside is a single plane at X=3.2;
-# its outer perimeter seats on the faceplate at X=-0.1. The 0.3 mm
-# flange relief is open on the upper face during printing, with no roof.
-inlet_frame=box(-.1,65,10.35,3.3,48,41.35)
-inlet_frame=inlet_frame.cut(box(-.2,66.6,9.65,.4,44.8,36.7))
-inlet_frame=inlet_frame.cut(box(-.2,74.85,12.85,3.6,28.3,32.2))
-for y in [71,107]:
- inlet_frame=inlet_frame.cut(holex(-.3,y,28.93,3.4,3.7))
- # Two flush M3 countersunk screws retain the frame above the inlet flange.
- inlet_frame=inlet_frame.cut(holex(-.3,y,48.5,3.4,3.7))
- front=front.cut(holex(-3.1,y,48.5,3.4,3.5))
- front=front.cut(cq.Workplane('YZ',origin=(-2.9,y,48.5)).circle(3.2).workplane(offset=1.5).circle(1.7).loft())
+# Working mains-cap revision: single piece with a hidden inlet-flange pocket.
+# Add 0.4 mm outward thickness for a 1.35 mm front skin over the flange.
+front=box(-3.3,WMIN,0,3.2,136,55)
+profiles=json.loads(Path(__file__).with_name('mains_connector_profiles.json').read_text())
+def mains_aperture(name):
+ return cq.Workplane('YZ',origin=(-3.5,0,0)).polyline(profiles[name]['points_yz_mm']).close().extrude(3.7)
+# Visible openings follow the connector STEP outlines, offset 0.25 mm per side.
+front=front.cut(mains_aperture('in'))
+front=front.cut(box(-1.95,66.6,9.65,2.2,44.8,36.7))
+for y in [71,107]:front=front.cut(holex(-3.5,y,28.93,3.4,3.7))
+front=front.cut(mains_aperture('out'))
+for y in [19.8,59.8]:front=front.cut(holex(-3.5,y,25.57,3.4,3.7))
 rear=box(160.1,WMIN,0,3,136,55)
-# Full-depth rounded body clearances remove recessed/bridged first layers.
+# Signal-cap revision: circular outer apertures, square reliefs inside.
+# 13.3 mm bore clears the nominal 12.7 mm BNC barrel. The 15.4 mm
+# square body pockets are 2.2 mm deep, leaving a 0.8 mm outer skin.
+# Keep the marked face UP; supports are required inside these pockets.
+BNC_BORE=13.3; BNC_RELIEF=15.4; BNC_RELIEF_DEPTH=2.2
 for y in [15,45]:
- opening=box(159.9,y-7.7,9.6,3.5,15.4,13.9).edges('|X').fillet(1.0)
- rear=rear.cut(opening)
+ rear=rear.cut(holex(159.9,y,17.1,BNC_BORE,3.5))
+ rear=rear.cut(box(159.9,y-BNC_RELIEF/2,17.1-BNC_RELIEF/2,
+                   BNC_RELIEF_DEPTH+.2,BNC_RELIEF,BNC_RELIEF))
 # USB opening permits plug overmould; centre and height from USB4105 STEP.
 rear=rear.cut(box(159.9,79,8.3,3.5,14,8))
 # Fitted SKHHLQA010 actuator axis is 4 mm above the PCB; generic model is absent.
 for y in [73,62]:rear=rear.cut(holex(159.9,y,14,4.5,3.5))
 for y,z in cap_holes:
- front=front.cut(holex(-3.1,y,z,CLEARANCE,6.5))
+ front=front.cut(holex(-3.5,y,z,CLEARANCE,3.7))
  rear=rear.cut(holex(159.9,y,z,CLEARANCE,3.5))
 # Raised, single-material markings. Local u runs right when viewed from outside,
 # local v runs up. All strokes are 1 mm wide and stand 0.6 mm proud.
 EMBOSS=0.6
 
 def mark_plane(side,y,z):
- return cq.Plane(origin=(-2.85 if side=='front' else 163.05,y,z),
+ return cq.Plane(origin=(-3.25 if side=='front' else 163.05,y,z),
                  xDir=(0,-1 if side=='front' else 1,0),
                  normal=(-1 if side=='front' else 1,0,0))
 
@@ -132,11 +131,11 @@ rear=rear.union(cq.Workplane(plane).text('BOOT',3.5,EMBOSS+.05,font='DejaVu Sans
 
 # Short groove gauge; print before the 160 mm tray.
 gauge=base.intersect(box(72,-9,-.1,16,138,13))
-parts={'base':base,'lid':lid,'mains_endcap':front,'signal_endcap':rear,'inlet_mounting_frame':inlet_frame,'rail_fit_gauge':gauge}
-# All three end pieces have a broad flat inside face on the bed; markings UP.
+parts={'base':base,'lid':lid,'mains_endcap':front,'signal_endcap':rear,'rail_fit_gauge':gauge}
+# Markings stay UP. Both endcaps require supports in their rear pockets.
 print_parts={'base':base,'lid':lid.rotate((0,0,0),(1,0,0),180),
  'mains_endcap':front.rotate((0,0,0),(0,1,0),90),
- 'signal_endcap':rear.rotate((0,0,0),(0,1,0),-90),'inlet_mounting_frame':inlet_frame.rotate((0,0,0),(0,1,0),90),'rail_fit_gauge':gauge}
+ 'signal_endcap':rear.rotate((0,0,0),(0,1,0),-90),'rail_fit_gauge':gauge}
 report={}
 for name,p in parts.items():
  s=p.val(); assert s.isValid() and len(s.Solids())==1,(name,'invalid/disconnected')
@@ -160,10 +159,11 @@ report['assembly_overlap_mm3']=overlaps
 # Flat-bed coverage: sections immediately above the bed must match the face
 # outline through the first 0.8 mm. This catches floating first-layer geometry.
 flat_report={}
-for name in ['mains_endcap','signal_endcap','inlet_mounting_frame']:
+for name in ['mains_endcap','signal_endcap']:
  q=print_parts[name];bb=q.val().BoundingBox();q=q.translate((0,0,-bb.zmin))
  slices=[q.intersect(box(-200,-200,h,500,500,.02)).val().Volume()/.02 for h in [.02,.18,.38,.78]]
- assert min(slices)>.98*max(slices),(name,'non-planar first layers',slices)
+ assert min(slices)>4500 and min(slices)>.98*max(slices),(name,'bed contact/orientation',slices)
+ assert q.val().BoundingBox().zlen<4.1,(name,'not lying flat')
  flat_report[name]={'bed_section_areas_mm2':slices}
 report['flat_bed_checks']=flat_report
 # A PCB envelope verifies the slot floor and end-panel clearances.

@@ -1,0 +1,82 @@
+{
+  "base": {
+    "valid_solid": true,
+    "watertight_stl": true,
+    "print_bounds_mm": [
+      160.1999969482422,
+      136.0,
+      51.79999923706055
+    ],
+    "volume_mm3": 194283.14975433648,
+    "pcb_overlap_mm3": 0.0
+  },
+  "lid": {
+    "valid_solid": true,
+    "watertight_stl": true,
+    "print_bounds_mm": [
+      160.1999969482422,
+      136.0,
+      3.200000047683716
+    ],
+    "volume_mm3": 69544.71930683765,
+    "pcb_overlap_mm3": 0.0
+  },
+  "mains_endcap": {
+    "valid_solid": true,
+    "watertight_stl": true,
+    "print_bounds_mm": [
+      55.0,
+      136.0,
+      3.799999952316284
+    ],
+    "volume_mm3": 16832.424327537683,
+    "pcb_overlap_mm3": 0.0
+  },
+  "signal_endcap": {
+    "valid_solid": true,
+    "watertight_stl": true,
+    "print_bounds_mm": [
+      54.9999999,
+      135.9999999,
+      3.599999904632569
+    ],
+    "volume_mm3": 20676.96219818541,
+    "pcb_overlap_mm3": 0.0
+  },
+  "rail_fit_gauge": {
+    "valid_solid": true,
+    "watertight_stl": true,
+    "print_bounds_mm": [
+      16.0,
+      136.0,
+      12.899999618530273
+    ],
+    "volume_mm3": 9588.8
+  },
+  "assembly_overlap_mm3": {
+    "base / lid": 0.0,
+    "base / mains_endcap": 0.0,
+    "base / signal_endcap": 0.0,
+    "lid / mains_endcap": 0.0,
+    "lid / signal_endcap": 0.0,
+    "mains_endcap / signal_endcap": 0.0
+  },
+  "flat_bed_checks": {
+    "mains_endcap": {
+      "bed_section_areas_mm2": [
+        4943.063418854151,
+        4943.063418854148,
+        4943.063418854153,
+        4943.063418854046
+      ]
+    },
+    "signal_endcap": {
+      "bed_section_areas_mm2": [
+        6825.554563306906,
+        6825.554563306903,
+        6825.554563306911,
+        6825.554563306911
+      ]
+    }
+  }
+}

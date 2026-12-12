@@ -1,0 +1,31 @@
+[
+  {
+    "feature": "square internal BNC relief",
+    "centre_y_mm": 15,
+    "area_mm2": 237.15999999978433
+  },
+  {
+    "feature": "round outer BNC hole",
+    "centre_y_mm": 15,
+    "area_mm2": 138.9290811232483
+  },
+  {
+    "feature": "square internal BNC relief",
+    "centre_y_mm": 45,
+    "area_mm2": 237.15999999978442
+  },
+  {
+    "feature": "round outer BNC hole",
+    "centre_y_mm": 45,
+    "area_mm2": 138.92908112324827
+  },
+  {
+    "feature": "Inlet front openings",
+    "count": 3,
+    "description": "One housing opening plus two flange screw holes; no separate slot"
+  },
+  {
+    "feature": "Old frame-retaining holes removed",
+    "passed": true
+  }
+]
