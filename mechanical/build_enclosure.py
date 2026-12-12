@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Working endcap revisions. CadQuery 2.8, mm. See revisions/endcaps-trial-A/README.txt."""
+"""Working enclosure revisions. CadQuery 2.8, mm. See revisions/ for piece-specific guides."""
 import cadquery as cq
 import math, json, sys
 from pathlib import Path
@@ -9,11 +9,12 @@ OUT=Path(sys.argv[1] if len(sys.argv)>1 else 'generated'); OUT.mkdir(parents=Tru
 WMIN,WMAX=-8,128
 H=55; T=3.2; PCB_TOP=10.0
 NUT_AF=5.8; NUT_DEPTH=2.7; CLEARANCE=3.4
+END_NUT_AF=6.0  # M3 endcap nuts: extra printing clearance, lid sockets unchanged.
 
 def box(x,y,z,dx,dy,dz):return cq.Workplane('XY').box(dx,dy,dz,centered=False).translate((x,y,z))
 def holex(x,y,z,d,length):return cq.Workplane('YZ',origin=(x,y,z)).circle(d/2).extrude(length)
 def holez(x,y,z,d,length):return cq.Workplane('XY',origin=(x,y,z)).circle(d/2).extrude(length)
-def hexx(x,y,z,length):return cq.Workplane('YZ',origin=(x,y,z)).polygon(6,NUT_AF/math.cos(math.pi/6)).extrude(length)
+def hexx(x,y,z,length,af=END_NUT_AF):return cq.Workplane('YZ',origin=(x,y,z)).polygon(6,af/math.cos(math.pi/6)).extrude(length)
 def hexz(x,y,z,length):return cq.Workplane('XY',origin=(x,y,z)).polygon(6,NUT_AF/math.cos(math.pi/6)).extrude(length)
 
 # Open U tray; the PCB is lowered in, then translated into its edge grooves.
@@ -39,9 +40,8 @@ for x,reverse in [(0,False),(148,True)]:
    ramp=cq.Workplane('YZ',origin=(x,0,0)).polyline([(wall,43.5-abs(tip-wall)),(wall,43.5),(tip,43.5)]).close().extrude(12)
    boss=boss.union(ramp)
   base=base.union(boss)
-  base=base.cut(holex(x-.2,y,z,CLEARANCE,12.4))
-  # Hex sockets open toward the inside; nut seats against 7 mm of boss.
-  base=base.cut(hexx(x-.1 if reverse else x+7,y,z,5.1))
+  # All screw/pocket/access cuts are applied after every boss is united.
+  # This also prevents later unions from refilling another socket.
 # Lid retained by six M3 nuts loaded from the outside of each wall.
 lid_holes=[(x,y) for x in [20,80,140] for y in [-4.2,124.2]]
 for x,y in lid_holes:
@@ -49,6 +49,29 @@ for x,y in lid_holes:
  base=base.cut(hexz(x,y,46.5,NUT_DEPTH))
  sy=-8.1 if y<0 else y
  base=base.cut(box(x-3.35,sy,46.5,6.7,4.3,NUT_DEPTH))
+# Final endcap fastener cuts: accessible, chamfered M3 nut sockets.
+# Nuts still bear against the original seats X=7 and X=153.
+for x,reverse in [(0,False),(148,True)]:
+ for y,z in cap_holes:
+  base=base.cut(holex(x-.2,y,z,CLEARANCE,12.4))
+  base=base.cut(hexx(x-.1 if reverse else x+7,y,z,5.1))
+  # 1 mm tapered lead-in at each interior mouth; hex flats prevent rotation.
+  a0,a1=(6.4,END_NUT_AF) if reverse else (END_NUT_AF,6.4)
+  lead_x=x-.1 if reverse else x+11.1
+  lead=cq.Workplane('YZ',origin=(lead_x,y,z)).polygon(6,a0/math.cos(math.pi/6)).workplane(offset=1).polygon(6,a1/math.cos(math.pi/6)).loft()
+  # Limit the funnel width so it cannot nick either PCB guide.
+  lead=lead.intersect(box(lead_x-.1,y-3.5,z-4,1.2,7,8))
+  base=base.cut(lead)
+  if z==4:
+   # Lower a nut into this floor recess, then slide axially into its socket.
+   # Keep a closed 0.9 mm floor and preserve the 1 mm PCB-edge support.
+   wx=x-12 if reverse else x+12
+   base=base.cut(box(wx,y-3.5,.9,12,7,7.3))
+  elif y==118:
+   # Short top-open well clears the right wall without touching the nearby
+   # lid nut pocket at X=20/140. Nut is lowered here before sliding outward.
+   wx=x-3.8 if reverse else x+12
+   base=base.cut(box(wx,y-3.5,44.4,3.8,7,10))
 lid=box(-.1,WMIN,51.8,160.2,136,T)
 for x,y in lid_holes:lid=lid.cut(holez(x,y,51.7,CLEARANCE,3.5))
 # Working mains-cap revision: single piece with a hidden inlet-flange pocket.

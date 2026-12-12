@@ -1,0 +1,58 @@
+{
+  "error_string": "Success.",
+  "export_time": 327,
+  "layer_height": 0.20000000298023224,
+  "plate_index": 0,
+  "prepare_time": 5,
+  "return_code": 0,
+  "sliced_plates": [
+    {
+      "feature_type_times": {
+        "Bottom surface": 625.0867309570312,
+        "Bridge": 1224.6727294921875,
+        "Custom": 305.440185546875,
+        "Flush": 30.0,
+        "Gap infill": 109.26103210449219,
+        "Inner wall": 6495.55126953125,
+        "Internal solid infill": 4289.705078125,
+        "Outer wall": 1940.0736083984375,
+        "Overhang wall": 53.96722412109375,
+        "Sparse infill": 4323.62060546875,
+        "Top surface": 609.6432495117188,
+        "Travel": 1320.872314453125,
+        "Undefined": 1313.496337890625
+      },
+      "filament_change_times": 0,
+      "filaments": [
+        {
+          "filament_id": "GFG99",
+          "id": 1,
+          "main_used_g": 208.32432556152344,
+          "total_used_g": 208.32432556152344
+        }
+      ],
+      "generate_support_material_time": 15,
+      "id": 1,
+      "infill_time": 467,
+      "layer_filament_change": 0,
+      "main_predication": 20960.73828125,
+      "make_perimeters_time": 68,
+      "obj_cached_cnt": 0,
+      "sliced_time": 1157,
+      "sliced_time_with_cache": 580,
+      "total_predication": 21318.771484375,
+      "triangle_count": 15560,
+      "warning_message": ""
+    }
+  ],
+  "sparse_infill_density": 25.0,
+  "wall_loops": 5,
+  "validation_context": {
+    "app": "Bambu Studio 02.06.00.51",
+    "printer": "H2D 0.4 mm",
+    "settings": "0.20 mm layers, 5 walls, 6 top/bottom layers, 25% gyroid, supports disabled",
+    "geometry_check_material": "Generic PETG on Textured PEI",
+    "scope": "Revised main body plus short nut-access test section",
+    "note": "G-code generated only for checking, not included; CLI thumbnail unavailable without a display."
+  }
+}

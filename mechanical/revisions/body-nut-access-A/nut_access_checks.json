@@ -1,0 +1,106 @@
+{
+  "all_eight_paths_clear": true,
+  "enlarged_hex_still_blocks_rotation": true,
+  "pcb_guides_unchanged": true,
+  "lid_nut_areas_unchanged": true,
+  "exterior_wall_and_floor_preserved": true,
+  "endcaps_and_pcb_fit_gauge_unchanged": true,
+  "pockets": [
+    {
+      "end": "mains",
+      "centre_yz_mm": [
+        4.5,
+        4
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "mains",
+      "centre_yz_mm": [
+        115.5,
+        4
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "mains",
+      "centre_yz_mm": [
+        4.5,
+        47.5
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "mains",
+      "centre_yz_mm": [
+        118,
+        47.5
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "signal",
+      "centre_yz_mm": [
+        4.5,
+        4
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "signal",
+      "centre_yz_mm": [
+        115.5,
+        4
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "signal",
+      "centre_yz_mm": [
+        4.5,
+        47.5
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    },
+    {
+      "end": "signal",
+      "centre_yz_mm": [
+        118,
+        47.5
+      ],
+      "clearance_envelope_AF_mm": 6.0,
+      "nut_thickness_allowance_mm": 2.7,
+      "axial_path_overlap_mm3": 0.0,
+      "drop_path_overlap_mm3": 0.0,
+      "rotation_blocked": true
+    }
+  ]
+}
