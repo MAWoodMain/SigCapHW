@@ -77,3 +77,7 @@ The JLC order uses these compatible substitutions relative to the REV A schemati
 | U7, U8 | ADS8681WRUMR | C48913967 | Same ADC; larger reel packaging than WRUMT |
 
 P1 is separately sourced as the original PX0675/PC. These substitutions require no PCB or firmware changes. The released design files have not been rewritten to reflect the order.
+
+## Printable enclosure
+
+[Enclosure v0.4 issued print pack](mechanical/releases/enclosure-v0.4/SigCap-Enclosure-v0.4.zip) includes the body, lid, recessed endcaps, fit checks, STEP/source files and three H2D 0.4 mm Bambu Studio projects. See [print and assembly instructions](mechanical/PRINT_GUIDE.txt) for support settings and nut loading. This is a mechanical prototype release; mains safety is not qualified.

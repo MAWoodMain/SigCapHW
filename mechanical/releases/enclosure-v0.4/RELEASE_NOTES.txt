@@ -1,0 +1,31 @@
+SIGCAP ENCLOSURE v0.4 — ISSUED 12 DECEMBER 2026
+
+Replaces enclosure v0.3 and consolidates the working endcap/body revisions.
+Hardware target remains SigCap REV A; hardware fabrication files are unchanged.
+
+Included design changes
+- Clear insertion paths for all eight endcap nuts, including lower floor wells
+  and the two upper-right wall wells; 6.0 mm AF seats and mouth lead-ins.
+- Unchanged PCB edge guides, lid nut regions and endcap screw locations.
+- Round BNC face holes with square internal body reliefs, marks-up orientation.
+- Single-piece mains cap with internal inlet-flange recess; no mounting frame.
+- Profiled mains-out aperture, and straight mains-in opening bottom edge.
+- Raised single-material symbols and BOOT marking on the endcaps.
+
+Issued contents
+Four required enclosure parts and two optional fit tests, STL and STEP.
+An assembly STEP for the four required parts.
+Three unsliced Bambu Studio example projects with per-plate support settings.
+Print/assembly instructions, CAD source, validation reports and checksums.
+No superseded inlet mounting frame or frame-retaining screws.
+No sliced G-code or promise of safety qualification.
+
+Qualification status
+The PCB-width fit was confirmed physically. The most recent access and endcap
+changes remain CAD/slicer-validated pending actual printed fit checks. The
+release designation identifies this complete document/model issue; it does
+not imply electrical, thermal, fire, strength or ingress certification.
+
+Design source: 39035143d81e4839cffd5e6123a1077f47fdc04d
+Board source: 1337c94984e3619129cec8d2591961a82f5dc7b9 (REV A)
+Repository tag: enclosure-v0.4

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Working enclosure revisions. CadQuery 2.8, mm. See revisions/ for piece-specific guides."""
+"""SigCap enclosure v0.4. CadQuery 2.8, mm. See PRINT_GUIDE.txt and releases/."""
 import cadquery as cq
 import math, json, sys
 from pathlib import Path

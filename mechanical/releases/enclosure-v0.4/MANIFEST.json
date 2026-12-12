@@ -1,0 +1,140 @@
+{
+  "release": "SigCap Enclosure v0.4",
+  "issue_date": "2026-12-12",
+  "git_tag": "enclosure-v0.4",
+  "design_source_commit": "39035143d81e4839cffd5e6123a1077f47fdc04d",
+  "hardware_revision": "REV A",
+  "board_source_commit": "1337c94984e3619129cec8d2591961a82f5dc7b9",
+  "pcb_sha256": "b4cad1d9e64a6994e5da2a1f18604a3e2e36f261e4315514d4ae5b1c7da5e38c",
+  "units": "mm",
+  "printed_enclosure_bounds_mm": [
+    166.4,
+    136,
+    55
+  ],
+  "bounds_including_raised_marks_mm": [
+    167.6,
+    136,
+    55
+  ],
+  "parts": [
+    {
+      "name": "base",
+      "quantity": 1,
+      "optional": false,
+      "print_bounds_mm": [
+        160.1999969482422,
+        136.0,
+        51.79999923706055
+      ],
+      "stl_sha256": "bc9e5ef2b9160f5786804fac8bf77dbb3ce3aa774bac3428871bf436eab011c7",
+      "watertight": true
+    },
+    {
+      "name": "lid",
+      "quantity": 1,
+      "optional": false,
+      "print_bounds_mm": [
+        160.1999969482422,
+        136.0,
+        3.200000047683716
+      ],
+      "stl_sha256": "83948b2395db99e947bbcbafc1bdb22c5a6c1bfc3bf5cbad3a0faba33a28205f",
+      "watertight": true
+    },
+    {
+      "name": "mains_endcap",
+      "quantity": 1,
+      "optional": false,
+      "print_bounds_mm": [
+        55.0,
+        136.0,
+        3.799999952316284
+      ],
+      "stl_sha256": "df0bfd17d8a7d634c6ab1c993b2831d957d936e27e75deb1533ddb8c1b28c639",
+      "watertight": true
+    },
+    {
+      "name": "signal_endcap",
+      "quantity": 1,
+      "optional": false,
+      "print_bounds_mm": [
+        54.9999999,
+        135.9999999,
+        3.599999904632569
+      ],
+      "stl_sha256": "70d42ec5ad88810b707eed84d7f1dda23fa042c4123524a08d67d373d098d5e3",
+      "watertight": true
+    },
+    {
+      "name": "rail_fit_gauge",
+      "quantity": 1,
+      "optional": true,
+      "print_bounds_mm": [
+        16.0,
+        136.0,
+        12.899999618530273
+      ],
+      "stl_sha256": "02eea214aadd2ee83daf3881f567413724bf53d82a9693f09d0dd09e6582b976",
+      "watertight": true
+    },
+    {
+      "name": "nut_access_test",
+      "quantity": 1,
+      "optional": true,
+      "print_bounds_mm": [
+        26.100000381469727,
+        136.0,
+        51.79999923706055
+      ],
+      "stl_sha256": "bd3a158fa642bba69d05d8fd8d48e67425f05207d90b8cdf4d60edb875cb3cc4",
+      "watertight": true
+    }
+  ],
+  "required_part_count": 4,
+  "optional_fit_checks": 2,
+  "projects": [
+    {
+      "file": "01_body_and_lid.3mf",
+      "supports": false,
+      "printer": "Bambu Lab H2D",
+      "nozzle_mm": 0.4,
+      "layer_height_mm": 0.2,
+      "filament_example": "Generic PETG",
+      "sliced": false
+    },
+    {
+      "file": "02_endcaps_supports_on.3mf",
+      "supports": true,
+      "printer": "Bambu Lab H2D",
+      "nozzle_mm": 0.4,
+      "layer_height_mm": 0.2,
+      "filament_example": "Generic PETG",
+      "sliced": false
+    },
+    {
+      "file": "03_fit_checks.3mf",
+      "supports": false,
+      "printer": "Bambu Lab H2D",
+      "nozzle_mm": 0.4,
+      "layer_height_mm": 0.2,
+      "filament_example": "Generic PETG",
+      "sliced": false
+    }
+  ],
+  "hardware": [
+    {
+      "type": "M3 x 14 cap screw",
+      "quantity": 8
+    },
+    {
+      "type": "M3 x 10 cap screw",
+      "quantity": 10
+    },
+    {
+      "type": "M3 hex nut, approx 5.5 AF x 2.4",
+      "quantity": 18
+    }
+  ],
+  "physical_status": "PCB-width gauge confirmed; latest nut-access/endcap changes not physically verified. Mechanical prototype, not mains safety qualified."
+}
