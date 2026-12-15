@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-piece sleeve S1, compatible with unchanged SigCap enclosure v0.4 caps."""
+"""One-piece sleeve S2, compatible with unchanged SigCap enclosure v0.4 caps."""
 from pathlib import Path
 import sys,math,json
 import cadquery as cq
@@ -13,18 +13,18 @@ def hole(x,y,z,d,length):return cq.Workplane('YZ',origin=(x,y,z)).circle(d/2).ex
 def hexhole(x,y,z,length,af=AF):return cq.Workplane('YZ',origin=(x,y,z)).polygon(6,af/math.cos(math.pi/6)).extrude(length)
 def wedge(points,y,width):return cq.Workplane('XZ',origin=(0,y,0)).polyline(points).close().extrude(-width)
 # Preserve all outside dimensions and end faces. No lid holes or lid nut slots.
-sleeve=box(-.1,-8,0,160.2,136,55).cut(box(-.2,-.4,3.2,160.4,120.8,48.6))
-# Closed internal clearance band permits the upper-right nut to be fed through
-# an open end at Z=35, then raised behind its boss. Outside wall remains 6.5 mm.
-sleeve=sleeve.cut(box(-.2,120.4,30,160.4,1.1,21.8))
+# Uniform right inner wall at Y=121.5, with no mid-height clearance step.
+sleeve=box(-.1,-8,0,160.2,136,55).cut(box(-.2,-.4,3.2,160.4,121.9,48.6))
 # Existing PCB seating profiles, with 45-degree axial entry/print lead-ins.
 for left in [True,False]:
- y=-.4 if left else 119
- wall,tip=(-.4,1) if left else (120.4,119)
- lower=box(2.1,y,3.2,155.8,1.4,5.2)
- upper=cq.Workplane('YZ',origin=(2.1,0,0)).polyline([(wall,10.35),(tip,11.75),(tip,11.8),(wall,11.8)]).close().extrude(155.8)
+ y,width,wall,tip,start=(-.4,1.4,-.4,1,2.1) if left else (119,2.5,121.5,119,1.0)
+ lower=box(start,y,3.2,160-2*start,width,5.2)
+ # Preserve the original retaining profile next to the PCB; extend only
+ # its wall attachment to the new straight right wall.
+ cross=[(wall,10.35),(tip,11.75),(tip,11.8),(wall,11.8)] if left else [(121.5,10.35),(120.4,10.35),(119,11.75),(119,11.8),(121.5,11.8)]
+ upper=cq.Workplane('YZ',origin=(start,0,0)).polyline(cross).close().extrude(160-2*start)
  mask=box(3.5,-1,0,153,123,20)
- for pts in [[(2.1,wall),(3.5,wall),(3.5,tip)],[(156.5,tip),(156.5,wall),(157.9,wall)]]:
+ for pts in [[(start,wall),(3.5,wall),(3.5,tip)],[(156.5,tip),(156.5,wall),(160-start,wall)]]:
   mask=mask.union(cq.Workplane('XY').polyline(pts).close().extrude(20))
  sleeve=sleeve.union(lower.intersect(mask)).union(upper.intersect(mask))
 # Corner bosses and axial 45-degree haunches for end-up printing. Wider bands
@@ -32,12 +32,12 @@ for left in [True,False]:
 for end in [0,148]:
  for y,z in HOLES:
   if z==4:
-   y0,width=y-4.5,9
-   sleeve=sleeve.union(box(end,y0,0,12,width,8))
+   y0,width=(-.4,9.4) if y==4.5 else (111,10.5)
+   sleeve=sleeve.union(box(-.1 if end==0 else 148,y0,0,12.1,width,8))
    pts=[(12,3.1),(12,8),(16.9,3.1)]
   else:
    y0,width=(-.4,9.4) if y==4.5 else (113.5,9)
-   sleeve=sleeve.union(box(end,y0,43.5,12,width,11.5))
+   sleeve=sleeve.union(box(-.1 if end==0 else 148,y0,43.5,12.1,width,11.5))
    pts=[(12,43.5),(12,51.9),(20.4,51.9)]
   if end:pts=[(160-x,zp) for x,zp in pts]
   sleeve=sleeve.union(wedge(pts,y0,width))
@@ -47,13 +47,15 @@ for reverse in [False,True]:
   x=148 if reverse else 0
   sleeve=sleeve.cut(hole(x-.2,y,z,3.4,12.4))
   sleeve=sleeve.cut(hexhole(147.8 if reverse else 7,y,z,5.2))
+  # Plain rectangular entry eliminates clipped-hex triangular fragments.
   lx=147.8 if reverse else 11.2
-  a,b=(6.4,6.0) if reverse else (6.0,6.4)
-  lead=cq.Workplane('YZ',origin=(lx,y,z)).polygon(6,a/math.cos(math.pi/6)).workplane(offset=1).polygon(6,b/math.cos(math.pi/6)).loft()
-  sleeve=sleeve.cut(lead.intersect(box(lx-.1,y-3.5,z-4,1.2,7,8)))
+  sleeve=sleeve.cut(box(lx,y-3.5,z-3,1,7,6))
   wx=136 if reverse else 12
   if z==4:sleeve=sleeve.cut(box(wx,y-3.5,.9,12,7,7.3))
-  else:sleeve=sleeve.cut(box(wx,y-3.5,44.4,12,7,7))
+  else:
+   # Clear the centre of each roof haunch fully, leaving continuous side
+   # cheeks rather than thin triangular remnants above/below the opening.
+   sleeve=sleeve.cut(box(wx,y-3.5,40,12,7,11.8))
 # Main STL stands on the mains-end face. +assembly X becomes +print Z.
 def print_pose(p):
  q=p.rotate((0,0,0),(0,1,0),-90);b=q.val().BoundingBox();return q.translate((-b.xmin,-b.ymin,-b.zmin))

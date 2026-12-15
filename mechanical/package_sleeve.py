@@ -8,7 +8,7 @@ ns='http://schemas.microsoft.com/3dmanufacturing/core/2015/02';E.register_namesp
 plates=[('01_sleeve_end_up',[('one_piece_sleeve',(20,20))]),('02_end_fit_tests',[('mains_end_fit_test',(20,20)),('signal_end_fit_test',(90,20))])]
 for title,layout in plates:
  root=E.Element(q('model'),{'unit':'millimeter','{http://www.w3.org/XML/1998/namespace}lang':'en-US'})
- E.SubElement(root,q('metadata'),{'name':'Title'}).text='SigCap one-piece sleeve S1: '+title
+ E.SubElement(root,q('metadata'),{'name':'Title'}).text='SigCap one-piece sleeve S2: '+title
  res=E.SubElement(root,q('resources'));build=E.SubElement(root,q('build'))
  for i,(name,xy) in enumerate(layout,1):
   m=trimesh.load(O/(name+'.stl'));obj=E.SubElement(res,q('object'),{'id':str(i),'type':'model','name':name});mesh=E.SubElement(obj,q('mesh'));vs=E.SubElement(mesh,q('vertices'));fs=E.SubElement(mesh,q('triangles'))

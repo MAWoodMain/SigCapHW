@@ -84,4 +84,4 @@ P1 is separately sourced as the original PX0675/PC. These substitutions require 
 
 ### One-piece sleeve alternative
 
-[One-piece sleeve S1](mechanical/variants/one-piece-sleeve-S1/SigCap-One-Piece-Sleeve-S1.zip) replaces the base and lid with an end-up printed tube, retaining the existing v0.4 endcaps and M3 endcap screws. It includes internal nut-loading paths, short end fit checks, STEP/source files and H2D example projects. See the [variant guide](mechanical/variants/one-piece-sleeve-S1/README.txt); physical fit testing of S1 is pending.
+[One-piece sleeve S2](mechanical/variants/one-piece-sleeve-S2/SigCap-One-Piece-Sleeve-S2.zip) replaces the base and lid with an end-up printed tube, retaining the existing v0.4 endcaps and M3 endcap screws. It includes internal nut-loading paths, short end fit checks, STEP/source files and H2D example projects. S2 removes the mid-wall step, joins the lower corner blocks to the walls and cleans the nut-loading channels. See the [variant guide](mechanical/variants/one-piece-sleeve-S2/README.txt); physical fit testing of S2 is pending. The S1 archive is retained for reference.
