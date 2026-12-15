@@ -81,3 +81,7 @@ P1 is separately sourced as the original PX0675/PC. These substitutions require 
 ## Printable enclosure
 
 [Enclosure v0.4 issued print pack](mechanical/releases/enclosure-v0.4/SigCap-Enclosure-v0.4.zip) includes the body, lid, recessed endcaps, fit checks, STEP/source files and three H2D 0.4 mm Bambu Studio projects. See [print and assembly instructions](mechanical/PRINT_GUIDE.txt) for support settings and nut loading. This is a mechanical prototype release; mains safety is not qualified.
+
+### One-piece sleeve alternative
+
+[One-piece sleeve S1](mechanical/variants/one-piece-sleeve-S1/SigCap-One-Piece-Sleeve-S1.zip) replaces the base and lid with an end-up printed tube, retaining the existing v0.4 endcaps and M3 endcap screws. It includes internal nut-loading paths, short end fit checks, STEP/source files and H2D example projects. See the [variant guide](mechanical/variants/one-piece-sleeve-S1/README.txt); physical fit testing of S1 is pending.

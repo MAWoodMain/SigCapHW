@@ -1,0 +1,30 @@
+{
+  "variant": "One-piece sleeve S1",
+  "date": "2026-12-15",
+  "compatible_endcaps": "SigCap enclosure v0.4, unchanged",
+  "one_piece_body": true,
+  "sleeve_assembly_bounds_mm": [
+    160.2,
+    136,
+    55
+  ],
+  "supplied_print_bounds_mm": [
+    55,
+    136,
+    160.2
+  ],
+  "print_supports": false,
+  "print_orientation": "Mains end on bed, length axis vertical",
+  "permanent_body_fasteners": "Eight M3 x 14 endcap screws with M3 nuts; no lid fixings",
+  "required_assembly_parts": [
+    "one_piece_sleeve",
+    "existing mains_endcap",
+    "existing signal_endcap"
+  ],
+  "optional_fit_tests": [
+    "mains_end_fit_test",
+    "signal_end_fit_test"
+  ],
+  "v0_4_archive_sha256": "6b40487889bf16947d8ca7cc124ebd413159c71aa8a1d94c2300a9df22aec003",
+  "physical_status": "CAD and slicer checked. S1 has not yet been physically printed or assembled. Print both end collars and test nut loading first."
+}
